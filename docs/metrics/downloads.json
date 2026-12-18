@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "label": "downloads/month",
-  "message": "83",
+  "message": "77",
   "color": "brightgreen",
   "cacheSeconds": 86400,
-  "updated_at": "2026-12-17T10:44:14.558359+00:00",
+  "updated_at": "2026-12-18T10:16:43.072132+00:00",
   "source": "https://pypistats.org/api/packages/physlint/recent?period=month"
 }
