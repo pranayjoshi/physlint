@@ -46,6 +46,9 @@ These compare an episode with its own dataset, so they report anomalies rather t
 - `numeric.stuck_channels`: a channel constant for an episode while it varies elsewhere.
 - `numeric.noise_level`: sample noise far above the dataset's usual level.
 - `numeric.action_state_coupling`: a state joint stops tracking its action.
+- `numeric.state_copies_action`: state equals the command, sample for sample, while the command moves. Also reports copies stored one row later, unless most of the dataset matches that way; that is the convention that defines action as the next state.
+- `numeric.frozen_joint`: a joint reading stays constant while its command moves further than it does during still periods in the other episodes, or never changes in any episode. Needs three episodes. Joints named as grippers are reported only if they never move, because a gripper holding an object also stops.
+- `numeric.velocity_consistency`: stored velocities are zero, reversed, or on another scale compared with the change in position. Velocities are found by name (`observation.velocity`, or `joint_vel` beside `joint_pos`); set `pairs` to map other streams. `not_run` when none are found.
 - `temporal.signal_alignment` (opt-in): action, state, or video timing differs from the dataset's usual lag, or video matches motion better reversed. It is off by default because it flagged many clean episodes in the [benchmark](../validation/corruption-benchmark.md). Enable it with `rules: {temporal.signal_alignment: {}}`.
 - `duplication.near_episodes`: equal-length action trajectories that are nearly identical.
 - `video.repeated_frames`: a camera repeats many frames during motion.

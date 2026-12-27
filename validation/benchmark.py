@@ -1085,6 +1085,9 @@ def build_synthetic(root: Path, scene: dict[str, Any], episodes: int = 8, length
             writer.write(frame)
     writer.release()
     total = episodes * length
+    # A measured state never equals its command exactly; numeric.state_copies_action reports it when it does.
+    commands = np.asarray(state)
+    measured = commands + rng.normal(0, 1e-3 * float(commands.std()), commands.shape)
     vector = pa.list_(pa.float32(), dimensions)
     pq.write_table(
         pa.table(
@@ -1094,7 +1097,7 @@ def build_synthetic(root: Path, scene: dict[str, Any], episodes: int = 8, length
                 "episode_index": pa.array(np.repeat(np.arange(episodes), length).tolist(), pa.int64()),
                 "index": pa.array(list(range(total)), pa.int64()),
                 "task_index": pa.array([0] * total, pa.int64()),
-                "observation.state": pa.array(state, vector),
+                "observation.state": pa.array(measured.tolist(), vector),
                 "action": pa.array(state, vector),
             }
         ),

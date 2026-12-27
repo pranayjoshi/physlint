@@ -101,6 +101,12 @@ def _validate_options(rule_id: str, options: dict[str, Any]) -> None:
         "max_relative_distance",
         "max_drift_frames",
         "idle_abs_tolerance",
+        "min_equal_fraction",
+        "min_seconds",
+        "min_command_travel",
+        "usual_travel_factor",
+        "min_correlation",
+        "min_travel_fraction",
     ):
         if (
             key in options
@@ -114,6 +120,14 @@ def _validate_options(rule_id: str, options: dict[str, Any]) -> None:
         raise ConfigurationError(f"{rule_id}.max_gap_ms must be a non-negative number or null")
     if "min_motion_fraction" in options and float(options["min_motion_fraction"]) > 1:
         raise ConfigurationError(f"{rule_id}.min_motion_fraction must be at most 1")
+    if "max_scale_ratio" in options and (
+        not isinstance(options["max_scale_ratio"], (int, float)) or float(options["max_scale_ratio"]) <= 1
+    ):
+        raise ConfigurationError(f"{rule_id}.max_scale_ratio must be a number above 1")
+    if "pairs" in options and (
+        not isinstance(options["pairs"], dict) or not all(isinstance(value, str) for value in options["pairs"].values())
+    ):
+        raise ConfigurationError(f"{rule_id}.pairs must map velocity stream names to position stream names")
     for key in ("required_streams", "streams", "motion_streams", "required_topics"):
         if key in options and (
             not isinstance(options[key], list) or not all(isinstance(value, str) for value in options[key])
