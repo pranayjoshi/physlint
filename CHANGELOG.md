@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-26
+
+### Added
+
+- Warnings `numeric.state_copies_action`, `numeric.frozen_joint`, and `numeric.velocity_consistency`, which compare recorded motion with commands and stored velocities.
+
 ## 0.5.0 — 2026-11-15
 
 ### Breaking

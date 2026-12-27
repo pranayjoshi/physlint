@@ -1,0 +1,31 @@
+{
+  "physlint_version": "0.6.0",
+  "tier": "public-v2-compatibility",
+  "results": [
+    {
+      "id": "so101-v21",
+      "source": "hf://datasets/rshoff/lerobot@876192fd1bad1ef4992a0b2f059be0f90718d935",
+      "format": "v2.1",
+      "episodes": 2,
+      "frames": 1699,
+      "status": "passed",
+      "findings": 0,
+      "errored": 0,
+      "artifact": "so101-v21.json",
+      "sha256": "34e8244d8007b65e5bcbdfc193629deb806cdbfc95a5d43ceb43c8b67b4eeca6"
+    },
+    {
+      "id": "koch-v20",
+      "source": "hf://datasets/rgarreta/koch_pick_place_lego_v8@bdaa738541e52caa64508283b7a8eef7bfcfd9e8",
+      "format": "v2.0",
+      "episodes": 50,
+      "frames": 14932,
+      "status": "passed",
+      "findings": 0,
+      "errored": 0,
+      "artifact": "koch-v20.json",
+      "sha256": "8e40f87c4de26c3735209d187652dad1dfefc2079df9eee39884312a173a59d3"
+    }
+  ],
+  "controlled_cases": "tests/test_lerobot_v2.py: clean, NaN, video, malformed v2.0/v2.1 metadata"
+}
