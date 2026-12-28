@@ -6,6 +6,7 @@ from physlint.models.rule import Rule
 from physlint.rules.duplication import DUPLICATION_RULES
 from physlint.rules.manifest import MANIFEST_RULES
 from physlint.rules.mcap import MCAP_RULES, ROS2_RULES
+from physlint.rules.motion import MOTION_RULES
 from physlint.rules.numeric import NUMERIC_RULES
 from physlint.rules.statistics import STATISTICAL_RULES
 from physlint.rules.temporal import TEMPORAL_RULES
@@ -18,6 +19,7 @@ LEROBOT_RULES: list[Rule] = [
     *VIDEO_RULES,
     *DUPLICATION_RULES,
     *STATISTICAL_RULES,
+    *MOTION_RULES,
 ]
 BUILTIN_RULES: list[Rule] = [*LEROBOT_RULES, *MCAP_RULES, *ROS2_RULES]
 

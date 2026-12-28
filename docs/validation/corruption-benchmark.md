@@ -51,6 +51,7 @@ Quote the final figure, together with these two:
 - **Trials are not independent.** Seeds and severities share datasets, so the 95% intervals are narrower than they should be.
 - **Clean-corpus flags are not ground truth.** A flagged public dataset may have a real defect. Only the synthetic scenes and benign transforms give certain false alarms.
 - **Video coverage is uneven.** Frame-editing recipes skip video files over 64 MiB.
+- **Synthetic scenes changed after this run.** They stored state as an exact copy of action, which `numeric.state_copies_action` now reports. New runs add a small measurement error to state, so synthetic results are not exactly comparable with the ones above.
 - **The MCAP track is thin.** It has one synthetic recording, so its 100% rates mean "works on this recording".
 - **Reproducibility:** a test confirms identical output across repeated runs on a fixture. The full corpus was run once per rule set.
 

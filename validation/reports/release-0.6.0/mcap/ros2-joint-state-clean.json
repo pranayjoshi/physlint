@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "physlint_version": "0.6.0",
+  "adapter": "mcap",
+  "adapter_version": "1.0",
+  "dataset": "Controlled ROS 2 JointState recording",
+  "source_revision": "recipe:joint_state_clean",
+  "dataset_path": "generated://joint_state_clean",
+  "source_fingerprint": "171b78aa10c67026b29f1de589eabd0c59c50add99e5d6fd7085dd2012cead57",
+  "source_fingerprint_method": "file-content-sha256-v1",
+  "configuration_digest": "164c54ef55f687617b21adb54fc3e20891aaea45821a3f5f250432c2d7b551c6",
+  "configuration_path": null,
+  "plugin_policy": "installed-only",
+  "ignored_config_plugins": [],
+  "started_at": "2026-12-27T01:16:07.404004Z",
+  "finished_at": "2026-12-27T01:16:07.404932Z",
+  "status": "passed",
+  "sampled": false,
+  "results": [
+    {
+      "rule_id": "mcap.readable",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.6726249994244426,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.summary_consistency",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0034589902497828007,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.index_coverage",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.00100000761449337,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.channel_schema",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0024580222088843584,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.timestamp_order",
+      "rule_version": "2.0.0",
+      "status": "passed",
+      "duration_ms": 0.0018329883459955454,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.duplicate_timestamps",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0010410149116069078,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "mcap.sequence_continuity",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0009590003173798323,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.encoding",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0017079873941838741,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.decode",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.00104197533801198,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.required_topics",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0015840050764381886,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.topic_gaps",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0017079873941838741,
+      "findings": [],
+      "reason": "no ROS 2 topic rates configured",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.header_clock_skew",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0008330098353326321,
+      "findings": [],
+      "reason": "no maximum ROS header/log skew configured",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.semantic_consistency",
+      "rule_version": "1.1.0",
+      "status": "passed",
+      "duration_ms": 0.0007920025382190943,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "ros2.tf_tree",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.00200001522898674,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "not_run": 2,
+    "errored": 0,
+    "findings": 0
+  },
+  "coverage": {
+    "episodes": 1,
+    "frames": null,
+    "messages": 3,
+    "streams": [
+      "/joint_states"
+    ],
+    "tasks": {
+      "(unlabeled)": 1
+    },
+    "length_min": 3,
+    "length_max": 3,
+    "robot_type": null,
+    "fps": null
+  },
+  "cache": {
+    "used": false,
+    "hits": 0,
+    "misses": 0,
+    "directory": null
+  },
+  "suppressed": [],
+  "plugins": []
+}

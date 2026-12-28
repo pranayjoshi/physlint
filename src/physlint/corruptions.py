@@ -21,7 +21,7 @@ def reorder_samples(values: np.ndarray, first: int, second: int) -> np.ndarray:
 
 def offset_timestamps(timestamps: np.ndarray, offset_seconds: float) -> np.ndarray:
     """Return timestamps shifted by an exact constant."""
-    return np.asarray(timestamps, dtype=float).copy() + offset_seconds
+    return np.asarray(np.asarray(timestamps, dtype=float) + offset_seconds)
 
 
 def freeze_frames(frames: np.ndarray, start: int, length: int) -> np.ndarray:
