@@ -191,3 +191,55 @@ def test_invalid_options_are_rejected(tmp_path, rule, options):
     dataset = discover(write(tmp_path / "data", recordings()))
     with pytest.raises(ConfigurationError):
         plan_rules(dataset, Config(rules={f"numeric.{rule}": {"options": options}}))
+
+
+def drop_joint(root: Path, episode: int, split: bool) -> Path:
+    """Store one episode with a joint less, in the shared file or with one file per episode."""
+    path = root / "data" / "chunk-000" / "file-000.parquet"
+    table = pq.read_table(path)
+    owners = table["episode_index"].to_pylist()
+    for key in ("action", "observation.state", "observation.velocity"):
+        rows = [
+            row[:-1] if owner == episode else row for row, owner in zip(table[key].to_pylist(), owners, strict=True)
+        ]
+        table = table.set_column(table.schema.get_field_index(key), key, pa.array(rows, type=pa.list_(pa.float32())))
+    pq.write_table(table, path)
+    if split:
+        records = root / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+        metadata = pq.read_table(records)
+        count = metadata.num_rows
+        for index in range(count):
+            pq.write_table(table.slice(index * LENGTH, LENGTH), path.with_name(f"file-{index:03d}.parquet"))
+        column = metadata.schema.get_field_index("data/file_index")
+        pq.write_table(metadata.set_column(column, "data/file_index", pa.array(range(count))), records)
+    return root
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_one_recording_with_a_joint_less_does_not_affect_the_others(tmp_path, split):
+    episodes = recordings()
+    episodes[0]["state"][100, 1] = 9.0
+    root = drop_joint(write(tmp_path / "data", episodes), 1, split)
+    limits = {"observation.state": {"min": [-2.0] * 3, "max": [2.0] * 3}}
+    config = Config(
+        rules={
+            "numeric.configured_bounds": {"options": {"limits": limits}},
+            "numeric.discontinuity": {"options": {"max_delta": {"observation.state": [1.0] * 3}}},
+        }
+    )
+    report = run_validation(discover(root), config)
+    assert [result.rule_id for result in report.results if result.status == RuleStatus.ERRORED] == []
+    found = {
+        result.rule_id: {finding.location.episode for finding in result.findings}
+        for result in report.results
+        if result.findings
+    }
+    assert found.pop("manifest.shape_consistency") == {"episode_000001"}
+    assert {"numeric.configured_bounds", "numeric.discontinuity", "numeric.outlier_jumps"} <= set(found)
+    assert set().union(*found.values()) == {"episode_000000"}
+
+
+def test_limits_that_never_fit_are_still_an_error(tmp_path):
+    limits = {"observation.state": {"min": [-2.0] * 5, "max": [2.0] * 5}}
+    config = Config(rules={"numeric.configured_bounds": {"options": {"limits": limits}}})
+    assert check(write(tmp_path / "data", recordings()), "configured_bounds", config).status == RuleStatus.ERRORED

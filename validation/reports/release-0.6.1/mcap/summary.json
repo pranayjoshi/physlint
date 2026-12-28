@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "release-0.6.1-mcap",
+  "physlint_version": "0.6.1",
+  "recordings": 4,
+  "public_recordings": 2,
+  "controlled_recordings": 2,
+  "expected_outcomes_verified": 4,
+  "results": [
+    {
+      "id": "foxglove-ten-messages",
+      "title": "Foxglove MCAP TenMessages conformance case",
+      "format": "MCAP",
+      "profile": "generic",
+      "provenance": "public",
+      "evidence_type": "conformance",
+      "source_name": "foxglove/mcap",
+      "source_page": "https://github.com/foxglove/mcap/tree/main/tests/conformance/data/TenMessages",
+      "robot": "Generic channel",
+      "status": "passed",
+      "messages": 10,
+      "rules_checked": 7,
+      "findings": 1,
+      "failed_rules": [
+        "mcap.duplicate_timestamps"
+      ],
+      "source_revision": "68f77c8c1bba4a17ebc6ba0c409ebb933adb791c",
+      "source_fingerprint": "358413d53e6fb2753efb3eac682bc9d776bb2afb1de5e395817efd8f16303fbc",
+      "artifact": "foxglove-ten-messages.json"
+    },
+    {
+      "id": "robotis-arx5-button",
+      "title": "RobotisAI ARX X5 elevator-button episode",
+      "format": "MCAP",
+      "profile": "ros2",
+      "provenance": "public",
+      "evidence_type": "robot-captured",
+      "source_name": "RobotisAI/evButtonPush-arx5-260722-0-MCAP",
+      "source_page": "https://huggingface.co/datasets/RobotisAI/evButtonPush-arx5-260722-0-MCAP",
+      "robot": "ARX X5",
+      "status": "passed",
+      "messages": 7047,
+      "rules_checked": 12,
+      "findings": 0,
+      "failed_rules": [],
+      "source_revision": "0aed43ed01aa25f01267f8e384b28565ece6f18e",
+      "source_fingerprint": "f99e990595e5570d63047bfa16c3edc71b5ce196f23e39613328588128206879",
+      "artifact": "robotis-arx5-button.json"
+    },
+    {
+      "id": "ros2-joint-state-clean",
+      "title": "Controlled ROS 2 JointState recording",
+      "format": "MCAP",
+      "profile": "ros2",
+      "provenance": "controlled",
+      "evidence_type": "generated-positive",
+      "source_name": null,
+      "source_page": null,
+      "robot": "ROS 2 fixture",
+      "status": "passed",
+      "messages": 3,
+      "rules_checked": 12,
+      "findings": 0,
+      "failed_rules": [],
+      "source_revision": "recipe:joint_state_clean",
+      "source_fingerprint": "171b78aa10c67026b29f1de589eabd0c59c50add99e5d6fd7085dd2012cead57",
+      "artifact": "ros2-joint-state-clean.json"
+    },
+    {
+      "id": "ros2-joint-state-corrupt",
+      "title": "Controlled ROS 2 cadence and dimensions corruption",
+      "format": "MCAP",
+      "profile": "ros2",
+      "provenance": "controlled",
+      "evidence_type": "generated-negative",
+      "source_name": null,
+      "source_page": null,
+      "robot": "ROS 2 fixture",
+      "status": "failed",
+      "messages": 3,
+      "rules_checked": 13,
+      "findings": 2,
+      "failed_rules": [
+        "ros2.topic_gaps",
+        "ros2.semantic_consistency"
+      ],
+      "source_revision": "recipe:joint_state_gap_and_dimension_mismatch",
+      "source_fingerprint": "42c148bb8fe3a2590aec459a4e0a76eda95a7f5ddda85e728bee86af421c0585",
+      "artifact": "ros2-joint-state-corrupt.json"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "lerobot-v2/koch-v20.json": "373e33404f033e89a4c7f4b1e501615da3b54cb632f756cd03bde2638f418b81",
+  "lerobot-v2/so101-v21.json": "d1c4f971fb161e450d2bbe3645b2dec14720b71e95e6eaf37802bc8341a228fb",
+  "lerobot-v2/summary.json": "b28710718c3d4cd0583b8b1f904079c6b6ed785d1ee7b52fb39a4d5529804a8c",
+  "lerobot-v3/clean-panda.json": "f771a64b9bf5eb9f8ee8280e43e254401781286b99bc6fc2746cfda648f3245e",
+  "lerobot-v3/clean-rover.json": "cca5865992f100efdecf541cfcebe77c5a4c5c7d6e2b31d956a2add93fbf2258",
+  "lerobot-v3/clean-sentinel.json": "3b002605323a0b2bce394c83df358a84962c8e21a04d8a71617af78da8a6dbe7",
+  "lerobot-v3/clean-so101.json": "b5f7f4c7a3ddb652d33f4db19204ea2d6c7353fb38869108e563df8c34c6389a",
+  "lerobot-v3/corruption-nan.json": "687af529d1bc7d003e8be2425383f927a2ebcc5545acd65cca019351579e9abf",
+  "lerobot-v3/corruption-reordered.json": "6e199e3328774fc11f2b65a473acd67b3f43418e19625a4d7cf0ef63c9ad3df9",
+  "lerobot-v3/corruption-truncated.json": "1742921788b7c3f99e7c62c7d6210fd4cfda94036145117918878bd7ca74dc89",
+  "lerobot-v3/summary.json": "1191fb8ff33b745fc9d1650fbc22294a8fe739132090fcd67ff15721c5f92fd4",
+  "mcap/foxglove-ten-messages.json": "09b5cf8e3e015d28cf84f4eb24ecd90a4a798d4f91e3da5242a62e753c6b60ff",
+  "mcap/robotis-arx5-button.json": "c5113d1994611985d2179ad4929e4e72bcbd013331b9e7ef2acf2454414ca116",
+  "mcap/ros2-joint-state-clean.json": "462b432659852b6e08f077d9f8249d6bb3e6900e7c467b000d6d703f1bb3ed4f",
+  "mcap/ros2-joint-state-corrupt.json": "0c7afcc5d008979ed68f1d0ff275aae152e6f6013117eea5014f917625d5185b",
+  "mcap/summary.json": "df43e2c38207919aa4f66797de6fc33721230202fe2204cf9f1dcc41e3f83f33"
+}

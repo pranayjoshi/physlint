@@ -1,0 +1,563 @@
+{
+  "schema_version": "1.0",
+  "physlint_version": "0.6.1",
+  "adapter": "lerobot",
+  "adapter_version": "3.0",
+  "dataset": "ViaCatalyst/robomimic-can-ph-lerobot-v3 [corruption:truncated]",
+  "source_revision": "71bfefc1ff8ef8735840bb761d41f4fc3a527f20",
+  "dataset_path": "generated://truncated@71bfefc1ff8ef8735840bb761d41f4fc3a527f20",
+  "source_fingerprint": "e556a060ab18edec34db627f7c8261cffe171d40f70ad691a5893e5241f8b2c4",
+  "source_fingerprint_method": "metadata-and-file-stat-sha256-v1",
+  "configuration_digest": "cf10b26723af4a210ef8b914f61c1af759cb9badd47d809a1d223792e2a31689",
+  "configuration_path": null,
+  "plugin_policy": "installed-only",
+  "ignored_config_plugins": [],
+  "started_at": "2026-12-28T23:01:12.799946Z",
+  "finished_at": "2026-12-28T23:01:12.850352Z",
+  "status": "failed",
+  "sampled": false,
+  "results": [
+    {
+      "rule_id": "manifest.required_files",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.10887498501688242,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "manifest.schema_matches",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.2169169601984322,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "manifest.required_streams",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.001374981366097927,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "episode.unique_ids",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.0024170149117708206,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "episode.valid_boundaries",
+      "rule_version": "1.0.0",
+      "status": "failed",
+      "duration_ms": 1.6052090213634074,
+      "findings": [
+        {
+          "rule_id": "episode.valid_boundaries",
+          "rule_version": "1.0.0",
+          "severity": "error",
+          "title": "Episode boundaries are valid",
+          "message": "Invalid boundaries for episode_000000",
+          "impact": "Empty, overlapping, or inconsistent episode ranges indicate incomplete data.",
+          "remediation": "Finalize recording or rebuild episode metadata from the source logs.",
+          "observed": {
+            "length": 118,
+            "from_index": 0,
+            "to_index": 118,
+            "stored_rows": 117
+          },
+          "expected": "positive length, ordered non-overlapping range matching length",
+          "location": {
+            "episode": "episode_000000",
+            "stream": null,
+            "sample_index": null,
+            "timestamp": null,
+            "source": "data/chunk-000/file-000.parquet"
+          },
+          "evidence": {},
+          "fingerprint": "93b7df952ef7d7a10250a9bdf80b1a3fa46ba2d29c140c58dea82070a411ce47"
+        }
+      ],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "manifest.shape_consistency",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 10.288874967955053,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "episode.index_columns",
+      "rule_version": "1.0.0",
+      "status": "failed",
+      "duration_ms": 3.70870903134346,
+      "findings": [
+        {
+          "rule_id": "episode.index_columns",
+          "rule_version": "1.0.0",
+          "severity": "error",
+          "title": "Frame and dataset indexes match row order",
+          "message": "frame_index does not follow row order in episode_000000",
+          "impact": "Wrong frame or dataset indexes make samplers load the wrong frames without raising an error.",
+          "remediation": "Rebuild frame_index and index from row order, then regenerate episode metadata.",
+          "observed": {
+            "value": 51,
+            "mismatched_in_batch": 67
+          },
+          "expected": 50,
+          "location": {
+            "episode": "episode_000000",
+            "stream": "frame_index",
+            "sample_index": 50,
+            "timestamp": null,
+            "source": "data/chunk-000/file-000.parquet"
+          },
+          "evidence": {},
+          "fingerprint": "85366f0352a35d612c460eb98ca9e528cd4bc8e5d32c1b104ed4db02e536a010"
+        },
+        {
+          "rule_id": "episode.index_columns",
+          "rule_version": "1.0.0",
+          "severity": "error",
+          "title": "Frame and dataset indexes match row order",
+          "message": "index does not follow row order in episode_000000",
+          "impact": "Wrong frame or dataset indexes make samplers load the wrong frames without raising an error.",
+          "remediation": "Rebuild frame_index and index from row order, then regenerate episode metadata.",
+          "observed": {
+            "value": 51,
+            "mismatched_in_batch": 67
+          },
+          "expected": 50,
+          "location": {
+            "episode": "episode_000000",
+            "stream": "index",
+            "sample_index": 50,
+            "timestamp": null,
+            "source": "data/chunk-000/file-000.parquet"
+          },
+          "evidence": {},
+          "fingerprint": "673b79d141ca9766fb9d0660c1d26c2487073ce456592ae98b8dedfcc7f58ee2"
+        }
+      ],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "manifest.declared_totals",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.1942500239238143,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "episode.task_references",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 2.7539579896256328,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "manifest.orphan_files",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.30187499942258,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.monotonic",
+      "rule_version": "1.1.0",
+      "status": "passed",
+      "duration_ms": 1.5613330178894103,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.sampling_interval",
+      "rule_version": "1.0.0",
+      "status": "failed",
+      "duration_ms": 1.5056669944897294,
+      "findings": [
+        {
+          "rule_id": "temporal.sampling_interval",
+          "rule_version": "1.0.0",
+          "severity": "warning",
+          "title": "Sampling interval matches declared FPS",
+          "message": "Unexpected sampling interval in episode_000000",
+          "impact": "Unstable sample cadence changes the physical meaning of actions and velocities.",
+          "remediation": "Check recorder scheduling and clock sources; recollect unstable episodes.",
+          "observed": {
+            "interval_ms": 99.99990463256836
+          },
+          "expected": {
+            "interval_ms": 50.0,
+            "tolerance_ms": 10.000000000000002
+          },
+          "location": {
+            "episode": "episode_000000",
+            "stream": "timestamp",
+            "sample_index": 50,
+            "timestamp": 2.549999952316284,
+            "source": null
+          },
+          "evidence": {},
+          "fingerprint": "53ef7c07d55ae595890f591f0c46e24ab7c5728dcca94bcdc07d0655492b045c"
+        }
+      ],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.max_gap",
+      "rule_version": "1.1.0",
+      "status": "passed",
+      "duration_ms": 1.212584029417485,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.stream_overlap",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 1.5320000238716602,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.observation_action_delay",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: stream_timestamps",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.episode_start",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 1.2622500071302056,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "temporal.clock_drift",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 1.1508750030770898,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.finite_values",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 2.3270000237971544,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.configured_bounds",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.002374988980591297,
+      "findings": [],
+      "reason": "no numeric limits configured",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.discontinuity",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0014999532140791416,
+      "findings": [],
+      "reason": "no discontinuity thresholds configured",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.decode",
+      "rule_version": "1.1.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.frozen_frames",
+      "rule_version": "2.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.repeated_frames",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.black_frames",
+      "rule_version": "1.2.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.bitstream",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.timeline",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "video.camera_identity",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.0,
+      "findings": [],
+      "reason": "adapter lacks capabilities: video",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "duplication.exact_episodes",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 2.4510420043952763,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.outlier_jumps",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 7.485917012672871,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.episode_envelope",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.4522919771261513,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.stuck_channels",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.22116699256002903,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.noise_level",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 2.5594999897293746,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.action_state_coupling",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.007875030860304832,
+      "findings": [],
+      "reason": "needs several episodes with matching action and state dimensions",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "duplication.near_episodes",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 0.11754099978134036,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.state_copies_action",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.04199997056275606,
+      "findings": [],
+      "reason": "action and state do not describe the same joints",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.frozen_joint",
+      "rule_version": "1.0.0",
+      "status": "not_run",
+      "duration_ms": 0.02274999860674143,
+      "findings": [],
+      "reason": "action and state do not describe the same joints",
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    },
+    {
+      "rule_id": "numeric.velocity_consistency",
+      "rule_version": "1.0.0",
+      "status": "passed",
+      "duration_ms": 5.860249977558851,
+      "findings": [],
+      "reason": null,
+      "error_kind": null,
+      "cached": false,
+      "findings_capped": false
+    }
+  ],
+  "summary": {
+    "passed": 21,
+    "failed": 3,
+    "not_run": 13,
+    "errored": 0,
+    "findings": 4
+  },
+  "coverage": {
+    "episodes": 10,
+    "frames": 1160,
+    "messages": null,
+    "streams": [
+      "action",
+      "episode_index",
+      "frame_index",
+      "index",
+      "observation.state",
+      "task_index",
+      "timestamp"
+    ],
+    "tasks": {
+      "Place the can in the target bin": 10
+    },
+    "length_min": 98,
+    "length_max": 134,
+    "robot_type": "Panda",
+    "fps": 20.0
+  },
+  "cache": {
+    "used": false,
+    "hits": 0,
+    "misses": 0,
+    "directory": null
+  },
+  "suppressed": [],
+  "plugins": []
+}

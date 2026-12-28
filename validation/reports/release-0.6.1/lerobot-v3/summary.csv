@@ -1,0 +1,8 @@
+id,repo_id,revision,robot,corruption,episodes,frames,status,applicable_rules,findings,errored,rule_time_seconds,baseline_rule_time_seconds,speedup,artifact,artifact_sha256
+panda,ViaCatalyst/robomimic-can-ph-lerobot-v3,71bfefc1ff8ef8735840bb761d41f4fc3a527f20,Panda,,10,1160,passed,24,0,0,0.1,0.21,2.09,clean-panda.json,f771a64b9bf5eb9f8ee8280e43e254401781286b99bc6fc2746cfda648f3245e
+rover,cagataydev/scout-earth-rover-mini-20260616-053232,8b160af785bedf7dfe7e6d9441beb35e23c28330,Earth Rover Mini,,3,4176,passed,28,0,0,13.675,11.6,0.85,clean-rover.json,cca5865992f100efdecf541cfcebe77c5a4c5c7d6e2b31d956a2add93fbf2258
+so101,lerobot/svla_so101_pickplace,f641879e22172be7e8161d5e6c1503c2d2feb657,SO-101,,50,11939,passed,33,0,0,93.483,164.94,1.76,clean-so101.json,b5f7f4c7a3ddb652d33f4db19204ea2d6c7353fb38869108e563df8c34c6389a
+sentinel,vikram-avea/sentinel-demo-09,4235380e380937a95ffb7b25ca82aa6b13645409,YAM humanoid,,11,13983,passed,32,0,0,104.054,187.73,1.8,clean-sentinel.json,3b002605323a0b2bce394c83df358a84962c8e21a04d8a71617af78da8a6dbe7
+panda-nan,ViaCatalyst/robomimic-can-ph-lerobot-v3,71bfefc1ff8ef8735840bb761d41f4fc3a527f20,Panda,nan,10,1160,failed,24,1,0,0.055,,,corruption-nan.json,687af529d1bc7d003e8be2425383f927a2ebcc5545acd65cca019351579e9abf
+panda-reordered,ViaCatalyst/robomimic-can-ph-lerobot-v3,71bfefc1ff8ef8735840bb761d41f4fc3a527f20,Panda,reordered,10,1160,failed,24,5,0,0.042,,,corruption-reordered.json,6e199e3328774fc11f2b65a473acd67b3f43418e19625a4d7cf0ef63c9ad3df9
+panda-truncated,ViaCatalyst/robomimic-can-ph-lerobot-v3,71bfefc1ff8ef8735840bb761d41f4fc3a527f20,Panda,truncated,10,1160,failed,24,4,0,0.049,,,corruption-truncated.json,1742921788b7c3f99e7c62c7d6210fd4cfda94036145117918878bd7ca74dc89

@@ -40,8 +40,19 @@ def _load_stream(dataset: DatasetView, stream: str) -> dict[str, np.ndarray]:
             continue
         if len(values) >= 3 and np.all(np.isfinite(values)):
             loaded[episode.identifier] = values
-    cache[stream] = loaded
-    return loaded
+    cache[stream] = _comparable(dataset, stream, loaded)
+    return cache[stream]
+
+
+def _comparable(dataset: DatasetView, stream: str, loaded: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Keep episodes of the most common width; manifest.shape_consistency reports the others."""
+    widths = [values.shape[1] for values in loaded.values()]
+    if len(set(widths)) <= 1:
+        return loaded
+    declared = next((item.shape for item in dataset.inventory.streams if item.key == stream), ())
+    expected = int(np.prod(declared)) if declared else 1
+    usual = max(set(widths), key=lambda width: (widths.count(width), width == expected, width))
+    return {identifier: values for identifier, values in loaded.items() if values.shape[1] == usual}
 
 
 def _float_streams(dataset: DatasetView, options: dict[str, Any]) -> list[str]:

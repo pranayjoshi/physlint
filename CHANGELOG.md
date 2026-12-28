@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 — 2026-12-28
+
+### Fixed
+
+- One episode with a different joint count no longer affects the others. In a shared Parquet file, `manifest.shape_consistency` blamed every episode, `duplication.exact_episodes` reported healthy episodes as copies, and `numeric.configured_bounds` and `numeric.discontinuity` stopped with an error. With one file per episode, `numeric.outlier_jumps` stopped with an error.
+
 ## 0.6.0 — 2026-12-26
 
 ### Added

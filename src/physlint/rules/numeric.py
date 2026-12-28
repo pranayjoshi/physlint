@@ -12,6 +12,25 @@ from physlint.models.rule import Rule, RuleMetadata, RuleNotApplicable
 from physlint.rules.common import finding, numeric_streams
 
 
+def _flat_values(dataset: DatasetView, stream: str, values: np.ndarray, *contract: np.ndarray) -> np.ndarray | None:
+    """Return one row per sample, or nothing for an episode whose width differs from a contract that fits.
+
+    manifest.shape_consistency reports such an episode; it must not stop the check of the others.
+    """
+    declared = next((item.shape for item in dataset.inventory.streams if item.key == stream), ())
+    expected = int(np.prod(declared)) if declared else 1
+    fits = all(item.size in (1, expected) for item in contract)
+    try:
+        flat = np.asarray(values, dtype=float).reshape(len(values), -1)
+    except ValueError:
+        if fits:
+            return None
+        raise
+    if fits and flat.shape[1] != expected and any(item.size > 1 for item in contract):
+        return None
+    return flat
+
+
 class FiniteValuesRule:
     metadata = RuleMetadata(
         id="numeric.finite_values",
@@ -87,8 +106,9 @@ class NumericBoundsRule:
                 upper = np.asarray(contract.get("max", np.inf), dtype=float)
                 offset = 0
                 for batch in dataset.iter_batches(episode, (stream,)):
-                    values = np.asarray(batch.columns[stream], dtype=float)
-                    flat = values.reshape(len(values), -1)
+                    flat = _flat_values(dataset, stream, batch.columns[stream], lower, upper)
+                    if flat is None:
+                        break
                     try:
                         bad = (flat < lower) | (flat > upper)
                     except ValueError as exc:
@@ -110,7 +130,7 @@ class NumericBoundsRule:
                         )
                         if len(findings) >= options["max_findings"]:
                             return findings
-                    offset += len(values)
+                    offset += len(flat)
         return findings
 
 
@@ -143,7 +163,9 @@ class DiscontinuityRule:
                 previous: np.ndarray | None = None
                 offset = 0
                 for batch in dataset.iter_batches(episode, (stream,)):
-                    values = np.asarray(batch.columns[stream], dtype=float).reshape(len(batch.columns[stream]), -1)
+                    values = _flat_values(dataset, stream, batch.columns[stream], limit)
+                    if values is None:
+                        break
                     combined = values if previous is None else np.vstack((previous, values))
                     deltas = np.abs(np.diff(combined, axis=0))
                     try:

@@ -31,6 +31,7 @@ PAGES = (
     "plugins.md",
     "release-0.5.0.md",
     "release-0.6.0.md",
+    "release-0.6.1.md",
     "release-0.4.0.md",
     "roadmap.md",
 )
