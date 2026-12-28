@@ -229,7 +229,9 @@ class LeRobotAdapter:
                 loaded = {name: self._column(parquet, path, name, sizes.get(name, 0)) for name in requested}
                 for start in range(0, rows.size, batch_size):
                     selected = rows[start : start + batch_size]
-                    yield SampleBatch(episode=episode, columns={name: loaded[name][selected] for name in requested})
+                    yield SampleBatch(
+                        episode=episode, columns={name: _regular(loaded[name][selected]) for name in requested}
+                    )
                 return
             for raw in parquet.iter_batches(batch_size=batch_size, columns=read_columns):
                 selection = raw.column(raw.schema.get_field_index(selector)).to_numpy(zero_copy_only=False)
@@ -245,7 +247,7 @@ class LeRobotAdapter:
                 for name in requested:
                     array = raw.column(raw.schema.get_field_index(name))
                     _reject_null_fixed_size_rows(array, name, path)
-                    converted[name] = _arrow_to_numpy(array)[mask]
+                    converted[name] = _regular(_arrow_to_numpy(array)[mask])
                 yield SampleBatch(episode=episode, columns=converted)
         except AdapterError:
             raise
@@ -490,6 +492,19 @@ def _dense_numpy(array: pa.Array) -> np.ndarray | None:
     if inner is None or width == 0:
         return None
     return inner.reshape((len(array), width, *inner.shape[1:]))
+
+
+def _regular(values: np.ndarray) -> np.ndarray:
+    """Give an episode its own dense array when only other episodes in the file have a different width."""
+    if values.dtype != object or not len(values) or not all(isinstance(row, list) and row for row in values):
+        return values
+    if len({len(row) for row in values}) != 1:
+        return values
+    try:
+        dense = np.asarray(values.tolist())
+    except ValueError:
+        return values
+    return dense if dense.dtype.kind in "fiub" else values
 
 
 def _arrow_to_numpy(array: pa.Array | pa.ChunkedArray) -> np.ndarray:

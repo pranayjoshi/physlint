@@ -67,7 +67,7 @@ def _episode_digest(dataset: DatasetView, episode: Episode, streams: list[str]) 
             try:
                 values = np.ascontiguousarray(np.asarray(batch.columns[stream], dtype=np.float64))
             except (TypeError, ValueError):
-                digest.update(b"non-numeric")
+                digest.update(repr(np.asarray(batch.columns[stream]).tolist()).encode())
                 continue
             digest.update(values.tobytes())
     return digest.hexdigest()
